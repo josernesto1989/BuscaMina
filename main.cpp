@@ -58,16 +58,22 @@ bool leerEnteroEnRango(const char* mensaje, int minimo, int maximo, int& valor)
  */
 int main(int argc, char** argv)
 {
-    int filas;
-    int columnas;
-    int minas;
+    int filas =10;
+    int columnas=10;
+    int minas=15;
 
     std::cout << "Configura tu partida de Buscaminas.\n";
-    if (!leerEnteroEnRango("Filas", 1, 20, filas) ||
-        !leerEnteroEnRango("Columnas", 1, 20, columnas) ||
-        !leerEnteroEnRango("Cantidad de minas", 0, filas * columnas - 1, minas))
-    {
-        return 1;
+    // if (!leerEnteroEnRango("Filas", 1, 20, filas) ||
+    //     !leerEnteroEnRango("Columnas", 1, 20, columnas) ||
+    //     !leerEnteroEnRango("Cantidad de minas", 0, filas * columnas - 1, minas))
+    // {
+    //     return 1;
+    // }
+
+    if(argc >3) {
+        filas = std::stoi(argv[1]);
+        columnas = std::stoi(argv[2]);
+        minas = std::stoi(argv[3]);
     }
 
     glutInit(&argc, argv);
